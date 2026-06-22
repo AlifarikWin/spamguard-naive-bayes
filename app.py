@@ -63,6 +63,29 @@ header {visibility: hidden;}
 div[data-testid="stToolbar"] {visibility: hidden;}
 div[data-testid="stDecoration"] {visibility: hidden;}
 
+/* PENTING: tombol untuk memunculkan kembali sidebar yang di-collapse
+   harus tetap terlihat -- jangan sampai ikut ter-hidden oleh rule di atas.
+   Elemen aslinya adalah tag <button>, bukan <div>. */
+header[data-testid="stHeader"] [data-testid="stExpandSidebarButton"],
+[data-testid="stExpandSidebarButton"],
+[data-testid="stExpandSidebarButton"] * {
+    visibility: visible !important;
+    display: flex !important;
+    opacity: 1 !important;
+}
+[data-testid="stExpandSidebarButton"] {
+    background-color: #141A2E !important;
+    border: 1px solid #262F47 !important;
+    border-radius: 8px !important;
+    position: fixed !important;
+    top: 12px !important;
+    left: 12px !important;
+    z-index: 999999 !important;
+}
+[data-testid="stExpandSidebarButton"] svg {
+    fill: #E5E9F2 !important;
+}
+
 /* Sidebar */
 section[data-testid="stSidebar"] {
     background-color: #0E1426;
